@@ -1,6 +1,6 @@
 export const repository = 'sctb512/kexu';
 const releaseBase = `https://github.com/${repository}/releases`;
-const proofs = ['release-manifest.json', 'SHA256SUMS', 'macOS验收结果.json', 'Windows安装卸载验收.json'];
+const proofs = ['release-manifest.json', 'SHA256SUMS', 'macOS-acceptance.json', 'Windows-acceptance.json'];
 const tagPattern = /^v\d+\.\d+\.\d+(?:-[\w.]+)?$/;
 export function assetUrl(tag, filename) {
   return `${releaseBase}/download/${tag}/${encodeURIComponent(filename)}`;
@@ -10,18 +10,18 @@ export function validateManifest(manifest) {
   if (new Set(manifest.files.map(file => file.platform)).size !== 2) return false;
   return ['windows-x64','macos-arm64'].every(platform => manifest.files.some(file =>
     file.platform === platform && file.url === assetUrl(manifest.tag,file.file) && Number.isSafeInteger(file.bytes) && file.bytes > 1_000_000 && /^[a-f0-9]{64}$/.test(file.sha256) &&
-    (platform === 'windows-x64' ? /^课序-.+-Windows-x64-Setup\.exe$/ : /^课序-.+-macOS-AppleSilicon\.dmg$/).test(file.file)));
+    (platform === 'windows-x64' ? /^Kexu-.+-Windows-x64-Setup\.exe$/ : /^Kexu-.+-macOS-AppleSilicon\.dmg$/).test(file.file)));
 }
 function completeRelease(release) {
   if (!release || release.draft || !tagPattern.test(release.tag_name) || !Array.isArray(release.assets)) return null;
   const assets = release.assets.filter(asset => asset.state === 'uploaded' && asset.size > 0 && asset.browser_download_url === assetUrl(release.tag_name, asset.name));
   if (!proofs.every(name => assets.some(asset => asset.name === name))) return null;
-  const windows = assets.find(asset => /^课序-(.+)-Windows-x64-Setup\.exe$/.test(asset.name) && asset.size > 1_000_000);
-  const mac = assets.find(asset => /^课序-(.+)-macOS-AppleSilicon\.dmg$/.test(asset.name) && asset.size > 1_000_000);
+  const windows = assets.find(asset => /^Kexu-(.+)-Windows-x64-Setup\.exe$/.test(asset.name) && asset.size > 1_000_000);
+  const mac = assets.find(asset => /^Kexu-(.+)-macOS-AppleSilicon\.dmg$/.test(asset.name) && asset.size > 1_000_000);
   if (!windows || !mac || windows.name.replace(/-Windows-x64-Setup\.exe$/, '') !== mac.name.replace(/-macOS-AppleSilicon\.dmg$/, '')) return null;
   let validation = {};
   try { validation = JSON.parse(release.body?.match(/<!-- kexu-validation:(.*?) -->/)?.[1] ?? '{}'); } catch {}
-  return {schemaVersion: 1, repository, tag: release.tag_name, version: windows.name.slice(3).replace(/-Windows-x64-Setup\.exe$/, '').replace('-RC',' RC'),
+  return {schemaVersion: 1, repository, tag: release.tag_name, version: windows.name.slice(5).replace(/-Windows-x64-Setup\.exe$/, '').replace('-RC',' RC'),
     prerelease: release.prerelease || release.tag_name.includes('-'), validation,
     files: [{platform:'windows-x64',file:windows.name,url:windows.browser_download_url,bytes:windows.size},
             {platform:'macos-arm64',file:mac.name,url:mac.browser_download_url,bytes:mac.size}]};
