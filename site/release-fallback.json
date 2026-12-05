@@ -23,7 +23,8 @@
   "validation": {
     "macOS": true,
     "windowsInstaller": true,
-    "windowsHostApplicationE2E": false
+    "windowsHostApplicationE2E": false,
+    "windowsStartupKnownFailure": true
   },
   "signing": {
     "macOS": "adhoc, not notarized",

@@ -21,6 +21,7 @@ function completeRelease(release) {
   if (!windows || !mac || windows.name.replace(/-Windows-x64-Setup\.exe$/, '') !== mac.name.replace(/-macOS-AppleSilicon\.dmg$/, '')) return null;
   let validation = {};
   try { validation = JSON.parse(release.body?.match(/<!-- kexu-validation:(.*?) -->/)?.[1] ?? '{}'); } catch {}
+  if (validation.windowsStartupKnownFailure) return null;
   return {schemaVersion: 1, repository, tag: release.tag_name, version: windows.name.slice(5).replace(/-Windows-x64-Setup\.exe$/, '').replace('-RC',' RC'),
     prerelease: release.prerelease || release.tag_name.includes('-'), validation,
     files: [{platform:'windows-x64',file:windows.name,url:windows.browser_download_url,bytes:windows.size},
@@ -37,18 +38,23 @@ export function selectPlatform({platform = '', architecture = '', bitness = '', 
   return null;
 }
 function updatePage(info) {
+  const knownFailure=info.validation?.windowsStartupKnownFailure===true;
   for (const anchor of document.querySelectorAll('[data-platform]')) {
     const file = info.files.find(item => item.platform === anchor.dataset.platform);
-    if (file) { anchor.href = file.url; anchor.title = `${info.version} · ${(file.bytes / 1024 / 1024).toFixed(1)} MB`; }
+    if (file) {
+      anchor.href = knownFailure && file.platform==='windows-x64' ? `${releaseBase}/tag/${info.tag}` : file.url;
+      anchor.title = `${info.version} · ${(file.bytes / 1024 / 1024).toFixed(1)} MB`;
+      if (anchor.classList.contains('download-button') && file.platform==='windows-x64') anchor.textContent=knownFailure?'修复进展 ↗':'下载 .exe ↓';
+    }
   }
   document.querySelector('#release-status').textContent = `${info.version} · ${info.prerelease ? '预览版本' : '正式版本'}`;
   document.querySelector('#release-link').href = `${releaseBase}/tag/${info.tag}`;
   document.querySelector('#checksum-link').href = assetUrl(info.tag,'SHA256SUMS');
-  document.querySelector('#validation-note').textContent = info.validation?.windowsHostApplicationE2E === true
+  document.querySelector('#validation-note').textContent = knownFailure ? 'RC4 已确认存在 Windows 启动问题，请暂勿安装，等待 RC5 修复版本。' : info.validation?.windowsHostApplicationE2E === true
     ? '两平台自动流程验收结果与校验值随版本提供。'
     : 'Windows 图形功能仍待原生 Windows 主机验收；目前已验证安装与随包服务。';
   const smart = document.querySelector('#smart-download');
-  if (smart.dataset.platform) smart.href = info.files.find(item => item.platform === smart.dataset.platform)?.url ?? '#download';
+  if (smart.dataset.platform) smart.href = knownFailure && smart.dataset.platform==='windows-x64' ? '#download' : info.files.find(item => item.platform === smart.dataset.platform)?.url ?? '#download';
 }
 async function initialize() {
   try {
