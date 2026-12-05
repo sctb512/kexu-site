@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "version": "2.0 RC4",
+  "tag": "v2.0.0-rc.4",
+  "prerelease": true,
+  "repository": "sctb512/kexu",
+  "files": [
+    {
+      "platform": "windows-x64",
+      "file": "课序-2.0-RC4-Windows-x64-Setup.exe",
+      "bytes": 52918284,
+      "sha256": "73c05678b4344dc373ddff953233344fc355034a62cf93d9fbc1d53184f7abfa",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.4/%E8%AF%BE%E5%BA%8F-2.0-RC4-Windows-x64-Setup.exe"
+    },
+    {
+      "platform": "macos-arm64",
+      "file": "课序-2.0-RC4-macOS-AppleSilicon.dmg",
+      "bytes": 91236480,
+      "sha256": "9237eb9e1a0d859ff1a5efce4392815dd6eeacd31340137fed6a9ad91b9748ac",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.4/%E8%AF%BE%E5%BA%8F-2.0-RC4-macOS-AppleSilicon.dmg"
+    }
+  ],
+  "validation": {
+    "macOS": true,
+    "windowsInstaller": true,
+    "windowsHostApplicationE2E": false
+  },
+  "signing": {
+    "macOS": "adhoc, not notarized",
+    "windows": "unsigned"
+  }
+}
