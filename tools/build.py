@@ -18,7 +18,7 @@ tag = fallback['tag']; base = f'https://github.com/sctb512/kexu/releases/downloa
 for file in files.values():
     if file['url'] != base + quote(file['file'],safe='') or file['bytes'] <= 1_000_000 or not re.fullmatch('[a-f0-9]{64}',file['sha256']): raise ValueError('Invalid fallback asset')
 page = (output/'index.html').read_text(encoding='utf-8')
-values = {'__VERSION__':fallback['version'], '__MAC_URL__':files['macos-arm64']['url'], '__WIN_URL__':files['windows-x64']['url'],
+values = {'__VERSION__':fallback['version'], '__CHANNEL__':'预览版本' if fallback.get('prerelease') else '正式版本', '__MAC_URL__':files['macos-arm64']['url'], '__WIN_URL__':files['windows-x64']['url'],
     '__RELEASE_URL__':f'https://github.com/sctb512/kexu/releases/tag/{tag}', '__CHECKSUM_URL__':base+'SHA256SUMS',
     '__VALIDATION__':'两平台自动流程验收结果与校验值随版本提供。' if fallback.get('validation',{}).get('windowsHostApplicationE2E') else 'Windows 图形功能仍待原生 Windows 主机验收；目前已验证安装与随包服务。'}
 for key, value in values.items(): page = page.replace(key,html.escape(value,quote=True))
