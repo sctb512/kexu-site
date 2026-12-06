@@ -44,7 +44,10 @@ function updatePage(info) {
     if (file) {
       anchor.href = knownFailure && file.platform==='windows-x64' ? `${releaseBase}/tag/${info.tag}` : file.url;
       anchor.title = `${info.version} · ${(file.bytes / 1024 / 1024).toFixed(1)} MB`;
-      if (anchor.classList.contains('download-button') && file.platform==='windows-x64') anchor.textContent=knownFailure?'修复进展 ↗':'下载 .exe ↓';
+      if (anchor.classList.contains('download-button') && file.platform==='windows-x64') {
+        const arrow=document.createElement('span'); arrow.setAttribute('aria-hidden','true'); arrow.textContent=knownFailure?'↗':'↓';
+        anchor.replaceChildren(knownFailure?'修复进展':'下载 .exe',arrow);
+      }
     }
   }
   document.querySelector('#release-status').textContent = `${info.version} · ${info.prerelease ? '预览版本' : '正式版本'}`;

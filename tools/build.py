@@ -19,7 +19,7 @@ for file in files.values():
     if file['url'] != base + quote(file['file'],safe='') or file['bytes'] <= 1_000_000 or not re.fullmatch('[a-f0-9]{64}',file['sha256']): raise ValueError('Invalid fallback asset')
 page = (output/'index.html').read_text(encoding='utf-8')
 known_failure=fallback.get('validation',{}).get('windowsStartupKnownFailure') is True
-values = {'__VERSION__':fallback['version'], '__CHANNEL__':'预览版本' if fallback.get('prerelease') else '正式版本', '__MAC_URL__':files['macos-arm64']['url'], '__WIN_URL__':f'https://github.com/sctb512/kexu/releases/tag/{tag}' if known_failure else files['windows-x64']['url'], '__WIN_LABEL__':'修复进展 ↗' if known_failure else '下载 .exe ↓',
+values = {'__VERSION__':fallback['version'], '__CHANNEL__':'预览版本' if fallback.get('prerelease') else '正式版本', '__MAC_URL__':files['macos-arm64']['url'], '__WIN_URL__':f'https://github.com/sctb512/kexu/releases/tag/{tag}' if known_failure else files['windows-x64']['url'], '__WIN_LABEL__':'修复进展' if known_failure else '下载 .exe', '__WIN_ARROW__':'↗' if known_failure else '↓',
     '__RELEASE_URL__':f'https://github.com/sctb512/kexu/releases/tag/{tag}', '__CHECKSUM_URL__':base+'SHA256SUMS',
     '__VALIDATION__':'RC4 已确认存在 Windows 启动问题，请暂勿安装，等待 RC5 修复版本。' if known_failure else '两平台自动流程验收结果与校验值随版本提供。' if fallback.get('validation',{}).get('windowsHostApplicationE2E') else 'Windows 图形功能仍待原生 Windows 主机验收；目前已验证安装与随包服务。'}
 for key, value in values.items(): page = page.replace(key,html.escape(value,quote=True))
