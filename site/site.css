@@ -131,6 +131,9 @@ a, [tabindex] { -webkit-tap-highlight-color: transparent; }
   .download-notes .separator { display: none; }
   .footer > div { gap: 1.25rem; }
 }
+@media (max-width: 49rem) {
+  .scroll-hint { display: block; margin-top: .25rem; }
+}
 @media (prefers-color-scheme: dark) {
   :root { --page: #151716; --surface: #202522; --ink: #f0f3f1; --muted: #abb7af; --accent: #a3d6b6; --on-accent: #151716; --line: #47524b; --course: #28372e; --selection: #354c3c; --shadow: 0 24px 70px -28px #00000088; }
 }
