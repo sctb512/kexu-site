@@ -1,0 +1,86 @@
+[
+  {
+    "theme": "浅色",
+    "pair": "正文/页面",
+    "foreground": "#1d1d1f",
+    "background": "#f5f5f7",
+    "ratio": 15.46
+  },
+  {
+    "theme": "浅色",
+    "pair": "辅助文字/页面",
+    "foreground": "#5f6266",
+    "background": "#f5f5f7",
+    "ratio": 5.63
+  },
+  {
+    "theme": "浅色",
+    "pair": "辅助文字/表面",
+    "foreground": "#5f6266",
+    "background": "#ffffff",
+    "ratio": 6.13
+  },
+  {
+    "theme": "浅色",
+    "pair": "课表辅助文字/课程格",
+    "foreground": "#5f6266",
+    "background": "#edf3ef",
+    "ratio": 5.45
+  },
+  {
+    "theme": "浅色",
+    "pair": "按钮文字/按钮",
+    "foreground": "#ffffff",
+    "background": "#256148",
+    "ratio": 7.29
+  },
+  {
+    "theme": "浅色",
+    "pair": "链接/页面",
+    "foreground": "#256148",
+    "background": "#f5f5f7",
+    "ratio": 6.69
+  },
+  {
+    "theme": "深色",
+    "pair": "正文/页面",
+    "foreground": "#f0f3f1",
+    "background": "#151716",
+    "ratio": 16.12
+  },
+  {
+    "theme": "深色",
+    "pair": "辅助文字/页面",
+    "foreground": "#abb7af",
+    "background": "#151716",
+    "ratio": 8.68
+  },
+  {
+    "theme": "深色",
+    "pair": "辅助文字/表面",
+    "foreground": "#abb7af",
+    "background": "#202522",
+    "ratio": 7.5
+  },
+  {
+    "theme": "深色",
+    "pair": "课表辅助文字/课程格",
+    "foreground": "#abb7af",
+    "background": "#28372e",
+    "ratio": 6.04
+  },
+  {
+    "theme": "深色",
+    "pair": "按钮文字/按钮",
+    "foreground": "#151716",
+    "background": "#a3d6b6",
+    "ratio": 11.02
+  },
+  {
+    "theme": "深色",
+    "pair": "链接/页面",
+    "foreground": "#a3d6b6",
+    "background": "#151716",
+    "ratio": 11.02
+  }
+]
