@@ -1,30 +1,29 @@
 {
   "schemaVersion": 1,
-  "version": "2.0 RC4",
-  "tag": "v2.0.0-rc.4",
+  "version": "2.0 RC7",
+  "tag": "v2.0.0-rc.7",
   "prerelease": true,
   "repository": "sctb512/kexu",
   "files": [
     {
       "platform": "windows-x64",
-      "file": "Kexu-2.0-RC4-Windows-x64-Setup.exe",
-      "bytes": 52918284,
-      "sha256": "73c05678b4344dc373ddff953233344fc355034a62cf93d9fbc1d53184f7abfa",
-      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.4/Kexu-2.0-RC4-Windows-x64-Setup.exe"
+      "file": "Kexu-2.0-RC7-Windows-x64-Setup.exe",
+      "bytes": 47094645,
+      "sha256": "2156c4d5313ca29184610beeaf73943f246a957607e05e47a1f438264ede33fd",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.7/Kexu-2.0-RC7-Windows-x64-Setup.exe"
     },
     {
       "platform": "macos-arm64",
-      "file": "Kexu-2.0-RC4-macOS-AppleSilicon.dmg",
-      "bytes": 91236480,
-      "sha256": "9237eb9e1a0d859ff1a5efce4392815dd6eeacd31340137fed6a9ad91b9748ac",
-      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.4/Kexu-2.0-RC4-macOS-AppleSilicon.dmg"
+      "file": "Kexu-2.0-RC7-macOS-AppleSilicon.dmg",
+      "bytes": 91816228,
+      "sha256": "cb329480c3f5c697a8d2ae54c2436d5da4f8f089e0b69708f5de03eee175e1ad",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.7/Kexu-2.0-RC7-macOS-AppleSilicon.dmg"
     }
   ],
   "validation": {
     "macOS": true,
     "windowsInstaller": true,
-    "windowsHostApplicationE2E": false,
-    "windowsStartupKnownFailure": true
+    "windowsHostApplicationE2E": true
   },
   "signing": {
     "macOS": "adhoc, not notarized",
