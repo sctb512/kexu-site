@@ -12,6 +12,21 @@ test('rejects different platform versions',()=>{const r=make();r.assets[0].name=
 test('keeps a previous complete release when a new one is partial',()=>{const partial=make('v2.0.0-rc.5');partial.assets.pop();assert.equal(selectRelease([partial,make()]).tag,'v2.0.0-rc.4')});
 test('does not claim Windows acceptance when marker is missing',()=>{const r=make();r.body='Preview';assert.notEqual(selectRelease([r]).validation.windowsHostApplicationE2E,true)});
 test('does not promote a release with a confirmed Windows startup failure',()=>{const r=make();r.body='<!-- kexu-validation:{"windowsStartupKnownFailure":true} -->';assert.equal(selectRelease([r]),null)});
-test('never assumes an Intel Mac is Apple Silicon',()=>{assert.equal(selectPlatform({platform:'MacIntel'}),null);assert.equal(selectPlatform({platform:'macOS',architecture:'arm'}),'macos-arm64')});
+test('offers the labelled Mac download when the browser conceals CPU architecture',()=>{
+  assert.equal(selectPlatform({platform:'MacIntel'}),'macos-arm64');
+  assert.equal(selectPlatform({userAgent:'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Safari/605.1.15'}),'macos-arm64');
+  assert.equal(selectPlatform({platform:'macOS',architecture:'arm'}),'macos-arm64');
+});
+test('explicit Intel Mac architecture does not receive an incompatible direct download',()=>{
+  assert.equal(selectPlatform({platform:'macOS',architecture:'x86',bitness:'64'}),null);
+});
+test('Windows browsers without client hints still get a direct x64 download',()=>{
+  assert.equal(selectPlatform({platform:'Win32'}),'windows-x64');
+  assert.equal(selectPlatform({userAgent:'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Firefox/130'}),'windows-x64');
+  assert.equal(selectPlatform({platform:'Windows',architecture:'x86',bitness:'32'}),null);
+});
+test('phones, iPad desktop mode, Linux and unknown devices use the inline platform chooser',()=>{
+  for (const hints of [{platform:'MacIntel',maxTouchPoints:5},{platform:'MacIntel',userAgent:'Mozilla/5.0 (iPad) Mobile Safari'}, {platform:'macOS',mobile:true}, {platform:'Linux',userAgent:'Android'}, {platform:'Linux x86_64'}, {}]) assert.equal(selectPlatform(hints),null);
+});
 test('Windows ARM is not advertised as a native x64 build',()=>{assert.equal(selectPlatform({platform:'Windows',architecture:'arm',bitness:'64'}),null);assert.equal(selectPlatform({platform:'Win32',userAgent:'Windows NT 10.0; Win64; x64'}),'windows-x64')});
 test('checked-in fallback has valid hashes and exact release URLs',async()=>{const manifest=JSON.parse(await readFile(new URL('../site/release-fallback.json',import.meta.url)));assert.ok(validateManifest(manifest));manifest.files[0].sha256='bad';assert.equal(validateManifest(manifest),false)});

@@ -39,6 +39,11 @@ a, [tabindex] { -webkit-tap-highlight-color: transparent; }
 .text-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; font-size: 1rem; color: var(--accent); }
 .text-link:hover { text-decoration: underline; text-underline-offset: .3em; }
 .local-note { font-size: .875rem; color: var(--muted); margin: 1.25rem 0 0; }
+.platform-options { max-width: 28rem; margin: .25rem auto 0; font-size: .875rem; }
+.platform-options summary { color: var(--accent); cursor: pointer; width: fit-content; min-height: 2.75rem; margin-inline: auto; padding: .5rem; }
+.platform-options > div { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; padding: .5rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--surface); }
+.platform-options a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; gap: .5rem; padding: .5rem .75rem; border-radius: .5rem; }
+.platform-options a:hover { background: var(--course); }
 .app-figure { margin: 3.5rem 0 0; min-width: 0; }
 .preview-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--line); border-radius: 1rem; background: var(--surface); box-shadow: var(--shadow); scrollbar-color: var(--muted) var(--surface); }
 .app-preview { min-width: 45rem; font-size: .875rem; line-height: 1.5; }

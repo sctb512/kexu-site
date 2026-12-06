@@ -32,10 +32,34 @@ export function selectRelease(releases) {
   const candidates = [...releases].sort((a,b) => (Date.parse(b.published_at)||0) - (Date.parse(a.published_at)||0)).map(completeRelease).filter(Boolean);
   return candidates.find(release => !release.prerelease) ?? candidates[0] ?? null;
 }
-export function selectPlatform({platform = '', architecture = '', bitness = '', userAgent = ''} = {}) {
-  if (/mac/i.test(platform) && /^(arm|arm64|aarch64)$/i.test(architecture)) return 'macos-arm64';
-  if (/win/i.test(platform) && !/arm/i.test(architecture) && ((/^(x86|x64)$/i.test(architecture) && bitness === '64') || (!architecture && /Win64|x64/i.test(userAgent)))) return 'windows-x64';
+// Choose an available download, not a claim that the browser reveals the CPU.
+// Apple Silicon browsers can also report MacIntel and "Intel Mac OS X".
+export function selectPlatform({platform = '', architecture = '', bitness = '', userAgent = '', mobile = false, maxTouchPoints = 0} = {}) {
+  if (mobile || /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(userAgent) || (/mac/i.test(platform) && maxTouchPoints > 1)) return null;
+  const mac = /mac/i.test(platform) || /Macintosh|Mac OS X/i.test(userAgent);
+  const windows = /win/i.test(platform) || /Windows NT/i.test(userAgent);
+  if (mac && (!architecture || /^(arm|arm64|aarch64)$/i.test(architecture))) return 'macos-arm64';
+  if (windows && !/arm|aarch/i.test(architecture + ' ' + userAgent) && bitness !== '32' && (!architecture || /^(x86|x64|amd64)$/i.test(architecture))) return 'windows-x64';
   return null;
+}
+function configureSmartDownload(hints) {
+  const smart = document.querySelector('#smart-download');
+  const platform = selectPlatform(hints);
+  if (platform) {
+    smart.dataset.platform = platform;
+    const source = document.querySelector(`.download-row [data-platform="${platform}"]`);
+    // A known-bad release must remain an explicit choice, never a direct download.
+    smart.href = source.href;
+    if (/\.(dmg|exe)$/i.test(new URL(source.href).pathname)) smart.download = new URL(source.href).pathname.split('/').pop();
+    else smart.removeAttribute('download');
+    document.querySelector('#download-platform').textContent = platform === 'macos-arm64'
+      ? 'macOS · 适用于 M 系列芯片' : 'Windows · 适用于 64 位 x64';
+  } else {
+    delete smart.dataset.platform;
+    smart.href = '#download-options';
+    smart.removeAttribute('download');
+    document.querySelector('#download-platform').textContent = '选择需要的 macOS 或 Windows 安装包';
+  }
 }
 function updatePage(info) {
   const knownFailure=info.validation?.windowsStartupKnownFailure===true;
@@ -43,6 +67,8 @@ function updatePage(info) {
     const file = info.files.find(item => item.platform === anchor.dataset.platform);
     if (file) {
       anchor.href = knownFailure && file.platform==='windows-x64' ? `${releaseBase}/tag/${info.tag}` : file.url;
+      if (knownFailure && file.platform==='windows-x64') anchor.removeAttribute('download');
+      else anchor.download = file.file;
       anchor.title = `${info.version} · ${(file.bytes / 1024 / 1024).toFixed(1)} MB`;
       if (anchor.classList.contains('download-button') && file.platform==='windows-x64') {
         const arrow=document.createElement('span'); arrow.setAttribute('aria-hidden','true'); arrow.textContent=knownFailure?'↗':'↓';
@@ -57,22 +83,32 @@ function updatePage(info) {
     ? '两平台自动流程验收结果与校验值随版本提供。'
     : 'Windows 图形功能仍待原生 Windows 主机验收；目前已验证安装与随包服务。';
   const smart = document.querySelector('#smart-download');
-  if (smart.dataset.platform) smart.href = knownFailure && smart.dataset.platform==='windows-x64' ? '#download' : info.files.find(item => item.platform === smart.dataset.platform)?.url ?? '#download';
+  if (smart.dataset.platform) smart.href = knownFailure && smart.dataset.platform==='windows-x64' ? `${releaseBase}/tag/${info.tag}` : info.files.find(item => item.platform === smart.dataset.platform)?.url ?? '#download-options';
 }
 async function initialize() {
+  const data = navigator.userAgentData;
+  let hints = {platform: data?.platform || navigator.platform, userAgent: navigator.userAgent, mobile: data?.mobile, maxTouchPoints: navigator.maxTouchPoints};
+  // Bind the verified, embedded URL immediately, before either network request.
+  configureSmartDownload(hints);
+  const smart = document.querySelector('#smart-download');
+  smart.addEventListener('click', event => {
+    if (smart.dataset.platform) return; // Native link navigation starts the download.
+    event.preventDefault();
+    const options = document.querySelector('#download-options');
+    options.open = true;
+    options.querySelector('a').focus({preventScroll:true});
+  });
+  // Client hints refine compatibility when available; never block download on them.
+  if (data?.getHighEntropyValues) {
+    Promise.resolve().then(() => data.getHighEntropyValues(['architecture','bitness'])).then(values => {
+      hints = {...hints,...values};
+      configureSmartDownload(hints);
+    }).catch(() => {});
+  }
   try {
-    const response = await fetch('release-fallback.json');
+    const response = await fetch('release-fallback.json', {signal:AbortSignal.timeout(4000)});
     if (response.ok) { const manifest = await response.json(); if (validateManifest(manifest)) updatePage(manifest); }
   } catch {}
-  const data = navigator.userAgentData;
-  let hints = {platform: data?.platform || navigator.platform, userAgent: navigator.userAgent};
-  try { if (data?.getHighEntropyValues) hints = {...hints,...await data.getHighEntropyValues(['architecture','bitness'])}; } catch {}
-  const platform = selectPlatform(hints);
-  if (platform) {
-    const smart = document.querySelector('#smart-download');
-    smart.dataset.platform = platform;
-    smart.href = document.querySelector(`.download-row [data-platform="${platform}"]`).href;
-  }
   try {
     const response = await fetch(`https://api.github.com/repos/${repository}/releases?per_page=20`, {credentials:'omit',signal:AbortSignal.timeout(6000)});
     if (!response.ok) return;
