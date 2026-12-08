@@ -50,7 +50,7 @@ test('Windows ARM receives the ARM installer when available',()=>{
 test('expanded manifest rejects a missing architecture, duplicate and mismatched filename',()=>{
   const manifest={...selectRelease([five()]),requiredPlatforms:allPlatforms};manifest.files.forEach(f=>f.sha256='a'.repeat(64));
   assert.ok(validateManifest(manifest));
-  for (const mutate of [m=>m.files.pop(),m=>m.requiredPlatforms.pop(),m=>m.files[0].platform=m.files[1].platform,m=>m.files[0].file='Kexu-2.0-RC8-Windows-x64-Setup.exe']){const changed=structuredClone(manifest);mutate(changed);assert.equal(validateManifest(changed),false);}
+  for (const mutate of [m=>m.files.pop(),m=>m.requiredPlatforms.pop(),m=>m.files[0].platform=m.files[1].platform,m=>m.files[0].file='Kexu-2.0-RC8-Windows-x64-Setup.exe',m=>{m.files[0].file=m.files[0].file.replace('RC8','RC7');m.files[0].url=assetUrl(m.tag,m.files[0].file);}]){const changed=structuredClone(manifest);mutate(changed);assert.equal(validateManifest(changed),false);}
 });
 test('binds the embedded installer synchronously before any network lookup',()=>{
   const links=platforms.map(p=>({dataset:{platform:p.id},href:assetUrl('v2.0.0-rc.8','Kexu-2.0-RC8-'+p.suffix)}));

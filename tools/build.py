@@ -28,9 +28,12 @@ labels={
  'windows-x64':('Windows · x64','Intel / AMD · Windows 10+'),
  'windows-arm64':('Windows · ARM64','Windows 11 ARM · 随包 x64 排课引擎'),
 }
-options=''.join('<a data-platform="'+key+'" href="'+html.escape(files[key]['url'],quote=True)+'" download><span>'+html.escape(label)+'</span><small>'+html.escape(detail)+'</small></a>' for key,(label,detail) in labels.items() if key in files)
+for key in labels:
+ if key.startswith('macos-') and key in files:
+  label,detail=labels[key];labels[key]=(label,detail.replace('macOS 12+',('macOS 14' if fallback['schemaVersion']==1 else files[key].get('minimumOS','macOS 12'))+'+'))
+options=''.join('<a data-platform="'+key+'" data-detail="'+html.escape(detail,quote=True)+'" href="'+html.escape(files[key]['url'],quote=True)+'" download><span>'+html.escape(label)+'</span><small>'+html.escape(detail)+'</small></a>' for key,(label,detail) in labels.items() if key in files)
 page=page.replace('__PLATFORM_OPTIONS__',options)
-values={'__VERSION__':fallback['version'],'__CHANNEL__':'预览版' if fallback.get('prerelease') else '正式版',
+values={'__MAC_MINIMUM__':'macOS 14' if fallback['schemaVersion']==1 else files['macos-arm64'].get('minimumOS','macOS 12'),'__VERSION__':fallback['version'],'__CHANNEL__':'预览版' if fallback.get('prerelease') else '正式版',
  '__RELEASE_URL__':f'https://github.com/sctb512/kexu/releases/tag/{tag}','__CHECKSUM_URL__':base+'SHA256SUMS'}
 for key, value in values.items(): page = page.replace(key,html.escape(value,quote=True))
 if re.search(r'__[A-Z_]+__',page): raise ValueError('Unresolved build placeholder')

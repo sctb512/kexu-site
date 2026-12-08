@@ -20,6 +20,8 @@ export function validateManifest(manifest) {
   const required=manifest.schemaVersion===2?platforms.map(p=>p.id):core;
   if (manifest.files.length!==required.length || new Set(manifest.files.map(f=>f.platform)).size!==required.length || !required.every(id=>manifest.files.some(f=>f.platform===id))) return false;
   if (manifest.schemaVersion===2 && (!Array.isArray(manifest.requiredPlatforms) || new Set(manifest.requiredPlatforms).size!==required.length || !required.every(id=>manifest.requiredPlatforms.includes(id)))) return false;
+  const versions=manifest.files.map(f=>{const spec=platforms.find(p=>p.id===f.platform);return spec?f.file?.slice(5,-(spec.suffix.length+1)):null;});
+  if (new Set(versions).size!==1) return false;
   return manifest.files.every(file=>fileMatches(file) && file.url===assetUrl(manifest.tag,file.file) && Number.isSafeInteger(file.bytes) && file.bytes>1_000_000 && /^[a-f0-9]{64}$/.test(file.sha256));
 }
 function completeRelease(release) {
@@ -74,7 +76,7 @@ export function bindDownloads(document,navigator) {
       smart.dataset.platform=selected;smart.href=link.href;
       smart.download=new URL(link.href).pathname.split('/').pop();
       const spec=platforms.find(p=>p.id===selected);
-      document.querySelector('#download-platform').textContent=spec.detail;
+      document.querySelector('#download-platform').textContent=link.dataset.detail||spec.detail;
     } else {
       delete smart.dataset.platform;smart.removeAttribute('download');smart.href='#download-options';
       document.querySelector('#download-platform').textContent='选择适合电脑的安装包';
@@ -92,11 +94,13 @@ export function bindDownloads(document,navigator) {
     list.replaceChildren(...available.map(spec=>{
       const file=info.files.find(f=>f.platform===spec.id);
       const a=document.createElement('a');a.dataset.platform=spec.id;a.href=file.url;a.download=file.file;
+      a.dataset.detail=spec.detail.replace('macOS 12+',info.schemaVersion===1?'macOS 14+':(file.minimumOS||'macOS 12')+'+');
       a.title=`${info.version} · ${(file.bytes/1024/1024).toFixed(1)} MB`;
       const title=document.createElement('span');title.textContent=spec.label;
-      const note=document.createElement('small');note.textContent=spec.detail;
+      const note=document.createElement('small');note.textContent=a.dataset.detail;
       a.append(title,note);return a;
     }));
+    const minimum=document.querySelector('#mac-minimum');if(minimum)minimum.textContent=info.schemaVersion===1?'macOS 14':info.files.find(f=>f.platform==='macos-arm64')?.minimumOS||'macOS 12';
     document.querySelector('#release-status').textContent=`${info.version} · ${info.prerelease?'预览版':'正式版'}`;
     document.querySelector('#release-link').href=`${releaseBase}/tag/${info.tag}`;
     document.querySelector('#checksum-link').href=assetUrl(info.tag,'SHA256SUMS');
