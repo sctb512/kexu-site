@@ -1,23 +1,59 @@
 {
-  "schemaVersion": 1,
-  "version": "2.0 RC7",
-  "tag": "v2.0.0-rc.7",
+  "schemaVersion": 2,
+  "version": "2.0 RC10",
+  "tag": "v2.0.0-rc.10",
   "prerelease": true,
   "repository": "sctb512/kexu",
   "files": [
     {
-      "platform": "windows-x64",
-      "file": "Kexu-2.0-RC7-Windows-x64-Setup.exe",
-      "bytes": 47094645,
-      "sha256": "2156c4d5313ca29184610beeaf73943f246a957607e05e47a1f438264ede33fd",
-      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.7/Kexu-2.0-RC7-Windows-x64-Setup.exe"
+      "platform": "macos-arm64",
+      "file": "Kexu-2.0-RC10-macOS-AppleSilicon.dmg",
+      "bytes": 103003314,
+      "sha256": "8be74b108a95c2a629e1aa380df16b8f095f605b55dd256704002682d7957a8e",
+      "proof": "macos-arm64-acceptance.json",
+      "minimumOS": "macOS 12",
+      "runtimeNote": "",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.10/Kexu-2.0-RC10-macOS-AppleSilicon.dmg"
     },
     {
-      "platform": "macos-arm64",
-      "file": "Kexu-2.0-RC7-macOS-AppleSilicon.dmg",
-      "bytes": 91816228,
-      "sha256": "cb329480c3f5c697a8d2ae54c2436d5da4f8f089e0b69708f5de03eee175e1ad",
-      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.7/Kexu-2.0-RC7-macOS-AppleSilicon.dmg"
+      "platform": "macos-x64",
+      "file": "Kexu-2.0-RC10-macOS-Intel.dmg",
+      "bytes": 119695275,
+      "sha256": "752632d9e5f2e13216d448223945dc7c4d79d6ef1ebc42b856c61e47adf0384f",
+      "proof": "macos-x64-acceptance.json",
+      "minimumOS": "macOS 12",
+      "runtimeNote": "",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.10/Kexu-2.0-RC10-macOS-Intel.dmg"
+    },
+    {
+      "platform": "macos-universal",
+      "file": "Kexu-2.0-RC10-macOS-Universal.dmg",
+      "bytes": 218962677,
+      "sha256": "f13208356e3d23511c78a5f9ab00a4f07c5eb6e197f039adcc371cd8b71e3bb5",
+      "proof": "macos-universal-acceptance.json",
+      "minimumOS": "macOS 12",
+      "runtimeNote": "",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.10/Kexu-2.0-RC10-macOS-Universal.dmg"
+    },
+    {
+      "platform": "windows-x64",
+      "file": "Kexu-2.0-RC10-Windows-x64-Setup.exe",
+      "bytes": 47095352,
+      "sha256": "965d0ff23133579c144dd1799c6cf0acfa8806a11d3d272be02cc52c282bd27b",
+      "proof": "windows-x64-acceptance.json",
+      "minimumOS": "Windows 10",
+      "runtimeNote": "",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.10/Kexu-2.0-RC10-Windows-x64-Setup.exe"
+    },
+    {
+      "platform": "windows-arm64",
+      "file": "Kexu-2.0-RC10-Windows-arm64-Setup.exe",
+      "bytes": 46070262,
+      "sha256": "2283ceadf47269a2bf6db74bec0238e7bf8f15cb38f331c46eca8f86b06fc511",
+      "proof": "windows-arm64-acceptance.json",
+      "minimumOS": "Windows 11 ARM64",
+      "runtimeNote": "ARM64 UI; bundled x64 solver runs under Windows 11 emulation",
+      "url": "https://github.com/sctb512/kexu/releases/download/v2.0.0-rc.10/Kexu-2.0-RC10-Windows-arm64-Setup.exe"
     }
   ],
   "validation": {
@@ -25,6 +61,13 @@
     "windowsInstaller": true,
     "windowsHostApplicationE2E": true
   },
+  "requiredPlatforms": [
+    "macos-arm64",
+    "macos-x64",
+    "macos-universal",
+    "windows-x64",
+    "windows-arm64"
+  ],
   "signing": {
     "macOS": "adhoc, not notarized",
     "windows": "unsigned"

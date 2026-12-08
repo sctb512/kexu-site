@@ -23,7 +23,7 @@ page = (output/'index.html').read_text(encoding='utf-8')
 if fallback.get('validation',{}).get('windowsStartupKnownFailure'):raise ValueError('Known-bad release cannot be used as a fallback')
 labels={
  'macos-universal':('Mac 通用版','Intel 与 M 系列 · macOS 12+'),
- 'macos-arm64':('Mac · M 系列','Apple Silicon · macOS 12+'),
+ 'macos-arm64':('Mac · M 系列','M 系列芯片 · macOS 12+'),
  'macos-x64':('Mac · Intel','Intel 处理器 · macOS 12+'),
  'windows-x64':('Windows · x64','Intel / AMD · Windows 10+'),
  'windows-arm64':('Windows · ARM64','Windows 11 ARM · 随包 x64 排课引擎'),

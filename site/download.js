@@ -3,7 +3,7 @@ const releaseBase = `https://github.com/${repository}/releases`;
 const tagPattern = /^v\d+\.\d+\.\d+(?:-[\w.]+)?$/;
 export const platforms = [
   {id:'macos-universal',suffix:'macOS-Universal.dmg',label:'Mac 通用版',detail:'Intel 与 M 系列 · macOS 12+'},
-  {id:'macos-arm64',suffix:'macOS-AppleSilicon.dmg',label:'Mac · M 系列',detail:'Apple Silicon · macOS 12+'},
+  {id:'macos-arm64',suffix:'macOS-AppleSilicon.dmg',label:'Mac · M 系列',detail:'M 系列芯片 · macOS 12+'},
   {id:'macos-x64',suffix:'macOS-Intel.dmg',label:'Mac · Intel',detail:'Intel 处理器 · macOS 12+'},
   {id:'windows-x64',suffix:'Windows-x64-Setup.exe',label:'Windows · x64',detail:'Intel / AMD · Windows 10+'},
   {id:'windows-arm64',suffix:'Windows-arm64-Setup.exe',label:'Windows · ARM64',detail:'Windows 11 ARM · 随包 x64 排课引擎'},
