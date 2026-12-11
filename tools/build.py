@@ -38,7 +38,7 @@ values={'__MAC_MINIMUM__':'macOS 14' if fallback['schemaVersion']==1 else files[
 for key, value in values.items(): page = page.replace(key,html.escape(value,quote=True))
 if re.search(r'__[A-Z_]+__',page): raise ValueError('Unresolved build placeholder')
 # A refreshed HTML page must not accidentally run a cached script for an old DOM.
-for name in ('site.css','download.js'):
+for name in ('site.css','download.js','demo.js'):
     file=output/name
     fingerprint=hashlib.sha256(file.read_bytes()).hexdigest()[:12]
     hashed=file.with_name(file.stem+'.'+fingerprint+file.suffix)
