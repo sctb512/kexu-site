@@ -163,9 +163,9 @@ a, [tabindex] { -webkit-tap-highlight-color: transparent; }
 .sheet-tabs span { padding: .375rem .5rem; background: var(--course); border-radius: .25rem; font-size: .75rem; }
 .workflow { margin-top: 0; }
 .platform-options { max-width: none; margin: 0; }
-.platform-options > .platform-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .75rem; padding: 0; background: none; border: 0; }
+.platform-options > .platform-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .75rem; padding: 0; background: none; border: 0; }
 .platform-grid a { grid-column: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: .375rem; padding: 1rem; min-height: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; transition: border-color .15s,background .15s; }
-.platform-grid a[data-platform^="windows"] { grid-column: auto; }
+.platform-grid a[data-platform="windows-x64"] { grid-column: 1; }
 .platform-grid a:hover { border-color: var(--accent); background: var(--course); }
 .platform-grid a > span { font-size: 1rem; font-weight: 600; }
 .platform-grid a > span::after { content: ' ↓'; color: var(--accent); }
