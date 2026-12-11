@@ -163,11 +163,11 @@ a, [tabindex] { -webkit-tap-highlight-color: transparent; }
 .sheet-tabs span { padding: .375rem .5rem; background: var(--course); border-radius: .25rem; font-size: .75rem; }
 .workflow { margin-top: 0; }
 .platform-options { max-width: none; margin: 0; }
-.platform-options > .platform-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1rem; padding: 0; background: none; border: 0; }
-.platform-grid a { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.5rem; min-height: 10rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; transition: border-color .15s,background .15s; }
-.platform-grid a[data-platform^="windows"] { grid-column: span 3; }
+.platform-options > .platform-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: .75rem; padding: 0; background: none; border: 0; }
+.platform-grid a { grid-column: auto; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: .375rem; padding: 1rem; min-height: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; transition: border-color .15s,background .15s; }
+.platform-grid a[data-platform^="windows"] { grid-column: auto; }
 .platform-grid a:hover { border-color: var(--accent); background: var(--course); }
-.platform-grid a > span { font-size: 1.125rem; font-weight: 600; }
+.platform-grid a > span { font-size: 1rem; font-weight: 600; }
 .platform-grid a > span::after { content: ' ↓'; color: var(--accent); }
 .platform-grid small { color: var(--muted); font-size: .875rem; }
 .download-help { color: var(--muted); font-size: .875rem; margin: 1.5rem 0 0; }
@@ -189,9 +189,15 @@ a, [tabindex] { -webkit-tap-highlight-color: transparent; }
  .features-section,.workflow-section,.download-section { padding-block: 3rem; }
  .section-heading { margin-bottom: 2rem; }
  .platform-options > .platform-grid { grid-template-columns: 1fr; }
- .platform-grid a,.platform-grid a[data-platform^="windows"] { grid-column: auto; min-height: 8rem; }
+ .platform-grid a,.platform-grid a[data-platform^="windows"] { grid-column: auto; min-height: 3.5rem; flex-wrap: wrap; flex-direction: row; align-items: center; justify-content: space-between; gap: 1rem; }
  .rule-preview,.swap-preview { min-height: auto; }
  .excel-story { margin-top: 2.5rem; }
  .workbook-preview { padding: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { .platform-grid a { transition: none; } }
+
+.download-section .section-heading { margin-bottom: 1.75rem; }
+.download-section .section-heading h2 { font-size: clamp(1.75rem,3vw,2.25rem); }
+.platform-grid small { font-size: .8125rem; line-height: 1.6; }
+@media (min-width: 40.001rem) and (max-width: 56rem) { .platform-options > .platform-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 40rem) { .platform-grid small { max-width: 55%; text-align: right; } .platform-grid a > span { min-width: 0; overflow-wrap: anywhere; } }
