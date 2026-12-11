@@ -85,12 +85,12 @@ export function bindDownloads(document,navigator) {
   configure();
   smart.addEventListener('click',event=>{
     if (smart.dataset.platform || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();options.open=true;options.querySelector('a')?.focus({preventScroll:true});
+    event.preventDefault();options.scrollIntoView({block:'start'});options.querySelector('a')?.focus({preventScroll:true});
   });
   if (data?.getHighEntropyValues) Promise.resolve().then(()=>data.getHighEntropyValues(['architecture','bitness'])).then(values=>{hints={...hints,...values};configure();}).catch(()=>{});
   return info=>{
     const available=platforms.filter(p=>info.files.some(f=>f.platform===p.id));
-    const list=options.querySelector('div');
+    const list=options.querySelector('.platform-grid');
     list.replaceChildren(...available.map(spec=>{
       const file=info.files.find(f=>f.platform===spec.id);
       const a=document.createElement('a');a.dataset.platform=spec.id;a.href=file.url;a.download=file.file;

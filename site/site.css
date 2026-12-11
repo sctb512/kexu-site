@@ -125,25 +125,73 @@ a, [tabindex] { -webkit-tap-highlight-color: transparent; }
   .button, .preview-scroll, .selected { border: 1px solid ButtonText; }
 }
 
-/* Keep the product page compact; detailed compatibility belongs to the picker. */
-.hero { padding-block: 4rem 3.5rem; }
-.hero-actions { margin-top: 1.75rem; }
-.hero .local-note { margin-top: .875rem; }
-.hero .release-status { margin: .25rem 0 0; font-size: .8125rem; }
-.platform-options > div { flex-direction: column; text-align: left; padding: .375rem; }
-.platform-options a { display: flex; flex-direction: column; align-items: flex-start; gap: .125rem; padding: .625rem .875rem; }
-.platform-options a small { font-size: .8125rem; color: var(--muted); }
-.platform-options summary, .install-notes summary { user-select: none; }
-.workflow-section { padding-block: 2.75rem 3.5rem; }
+
+/* Product story and always-visible platform downloads. */
+.eyebrow { color: var(--accent); font-size: .875rem; font-weight: 600; letter-spacing: .075em; margin: 0 0 1.25rem; }
+.hero { padding-block: 5rem 3.5rem; }
+.hero-copy { max-width: 52rem; }
+.hero h1 { font-size: clamp(2.625rem,5.7vw,5rem); }
+.text-link { min-height: 3rem; display: inline-flex; align-items: center; gap: .75rem; color: var(--accent); font-size: 1rem; }
+.hero .release-status { margin-bottom: 0; }
+.principles { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 3rem; padding-block: 2rem 5rem; }
+.small-label { color: var(--muted); font-size: .8125rem; }
+.principles h2 { font-size: 1.125rem; font-weight: 600; margin: .625rem 0; }
+.principles p, .feature-card > p, .excel-story p { font-size: 1rem; color: var(--muted); margin: 0; }
+.features-section, .workflow-section, .download-section { border-top: 1px solid var(--line); padding-block: 5rem; }
+.section-heading { max-width: 44rem; margin-bottom: 2.75rem; }
+.section-heading h2 { font-size: clamp(2rem,3.8vw,3rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.3; margin: 0 0 1.25rem; text-wrap: balance; }
+.section-heading > p:last-child { color: var(--muted); margin-bottom: 0; }
+.feature-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem; }
+.feature-card { background: var(--surface); border: 1px solid var(--line); border-radius: 1.25rem; padding: 2rem; min-width: 0; }
+.feature-card h3,.excel-story h3 { font-size: 1.5rem; line-height: 1.5; font-weight: 600; letter-spacing: -.03em; margin: 1.75rem 0 .75rem; }
+.rule-preview,.swap-preview { background: var(--page); border-radius: .75rem; padding: 1.5rem; min-height: 17rem; }
+.rule-preview > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: .875rem; border-bottom: 1px solid var(--line); font-size: .875rem; }
+.rule-preview strong { font-weight: 550; }
+.rule-state { color: var(--accent); font-size: .8125rem; }
+.rule-preview p,.swap-preview p { font-size: .8125rem; color: var(--muted); margin: 1rem 0 0; }
+.swap-route { display: flex; align-items: center; justify-content: space-between; gap: .75rem; padding-block: 1.375rem; }
+.swap-route > div { display: flex; flex-direction: column; gap: .375rem; background: var(--surface); border: 1px solid var(--line); border-radius: .625rem; padding: 1rem; flex: 1; }
+.swap-route small,.swap-route div > span { font-size: .75rem; color: var(--muted); }
+.swap-route strong { font-size: 1.25rem; font-weight: 550; }
+.excel-story { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; margin-top: 4rem; }
+.excel-story h3 { margin-top: 0; font-size: 2rem; }
+.excel-story .eyebrow { color: var(--accent); margin-bottom: 1rem; font-size: .875rem; }
+.workbook-preview { background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; padding: 2rem; display: flex; flex-direction: column; align-items: flex-start; gap: .625rem; box-shadow: var(--shadow); min-width: 0; }
+.file-mark { color: var(--accent); background: var(--course); padding: .5rem .75rem; border-radius: .5rem; font-size: .8125rem; letter-spacing: .08em; }
+.workbook-preview > span:not(.file-mark) { font-size: .875rem; color: var(--muted); }
+.sheet-tabs { display: flex; flex-wrap: wrap; gap: .5rem; border-top: 1px solid var(--line); padding-top: 1rem; margin-top: 1rem; width: 100%; }
+.sheet-tabs span { padding: .375rem .5rem; background: var(--course); border-radius: .25rem; font-size: .75rem; }
 .workflow { margin-top: 0; }
-.footer { align-items: flex-start; font-size: .875rem; }
-.install-notes { max-width: 34rem; color: var(--muted); }
-.install-notes summary { cursor: pointer; min-height: 2.75rem; padding-block: .5rem; text-align: right; }
-.install-notes p { margin: .75rem 0; }
-@media (max-width:40rem) {
- .hero { padding-block: 2.75rem 2.5rem; }
- .workflow-section { padding-block: 2rem 2.5rem; }
- .install-notes summary { text-align: left; }
- .footer { gap: .25rem 1.5rem; }
- .platform-options a small { font-size: .875rem; }
+.platform-options { max-width: none; margin: 0; }
+.platform-options > .platform-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 1rem; padding: 0; background: none; border: 0; }
+.platform-grid a { grid-column: span 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 1rem; padding: 1.5rem; min-height: 10rem; background: var(--surface); border: 1px solid var(--line); border-radius: 1rem; transition: border-color .15s,background .15s; }
+.platform-grid a[data-platform^="windows"] { grid-column: span 3; }
+.platform-grid a:hover { border-color: var(--accent); background: var(--course); }
+.platform-grid a > span { font-size: 1.125rem; font-weight: 600; }
+.platform-grid a > span::after { content: ' ↓'; color: var(--accent); }
+.platform-grid small { color: var(--muted); font-size: .875rem; }
+.download-help { color: var(--muted); font-size: .875rem; margin: 1.5rem 0 0; }
+.install-notes { max-width: 37rem; font-size: .875rem; color: var(--muted); }
+.install-notes summary { cursor: pointer; min-height: 2.75rem; padding-block: .5rem; }
+@media (max-width: 56rem) {
+ .feature-card { padding: 1.25rem; }
+ .rule-preview,.swap-preview { padding: 1rem; }
+ .swap-route { flex-wrap: wrap; }
+ .swap-route > div { min-width: 6rem; }
+ .excel-story { gap: 2rem; }
+ .principles { gap: 1.5rem; }
 }
+@media (max-width: 40rem) {
+ .hero { padding-block: 3rem 2rem; }
+ .hero-actions { flex-direction: column; }
+ .principles, .feature-grid, .excel-story { grid-template-columns: 1fr; gap: 1.5rem; }
+ .principles { padding-block: 1rem 3rem; }
+ .features-section,.workflow-section,.download-section { padding-block: 3rem; }
+ .section-heading { margin-bottom: 2rem; }
+ .platform-options > .platform-grid { grid-template-columns: 1fr; }
+ .platform-grid a,.platform-grid a[data-platform^="windows"] { grid-column: auto; min-height: 8rem; }
+ .rule-preview,.swap-preview { min-height: auto; }
+ .excel-story { margin-top: 2.5rem; }
+ .workbook-preview { padding: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { .platform-grid a { transition: none; } }
