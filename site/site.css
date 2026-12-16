@@ -239,3 +239,45 @@ button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 @media (max-width:40rem) { .feature-grid { gap: 2.5rem; } .questions { padding-block: 3rem; } .question-list { grid-template-columns: 1fr; gap: 1.75rem; } .rule-preview,.swap-preview { padding: 1.25rem; } .hero { padding-top: 2.75rem; } }
 @media (prefers-color-scheme:dark) { :root { --page: #19282e; --surface: #203239; --ink: #f1f3ea; --muted: #bbc5bc; --accent: #c3d9c8; --on-accent: #19282e; --line: #4c605f; --course: #263d40; --selection: #3b5551; } }
 @media (prefers-contrast:more) { :root { --muted: var(--ink); --line: var(--ink); } }
+
+/* Keep actions next to the lesson selection, and shorten the reading path. */
+.hero { padding-block: 3rem 2.5rem; }
+.hero h1 { font-size: clamp(2.625rem,5vw,4.25rem); }
+.app-figure { margin-top: 2.5rem; }
+.demo-controls { position: sticky; top: .5rem; z-index: 2; border: 1px solid var(--line); border-radius: .625rem; margin-bottom: .75rem; padding: .75rem 1rem; box-shadow: 0 3px 12px #0000000a; }
+.preview-sheet { padding: 1.25rem; }
+.preview-sheet td button { min-height: 3.5rem; padding-block: .5rem; }
+.demo-days { display: none; }
+.features-section,.workflow-section,.download-section,.questions { padding-block: 3rem; }
+.section-heading { margin-bottom: 2rem; }
+.section-heading h2 { font-size: clamp(1.75rem,3.2vw,2.5rem); }
+.capabilities { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; }
+.capabilities article { min-width: 0; }
+.capabilities h3 { font-size: 1.1875rem; line-height: 1.5; margin: 0 0 .75rem; }
+.capabilities p,.capabilities ul { font-size: .9375rem; color: var(--muted); margin: 0; }
+.capabilities ul { padding-left: 1.125rem; margin-top: 1rem; }
+.capabilities li + li { margin-top: .5rem; }
+.workflow { gap: 2rem; }
+.workflow h2 { margin-block: 1rem .5rem; }
+.signing-note { margin: 1rem 0 0; font-size: .8125rem; color: var(--muted); }
+.download-section .install-notes { margin-top: .25rem; max-width: 55rem; }
+@media (max-width:40rem) {
+ .hero { padding-block: 2rem; }
+ .hero h1 { font-size: clamp(2.25rem,9vw,3.5rem); }
+ .features-section,.workflow-section,.download-section,.questions { padding-block: 2.25rem; }
+ .capabilities { grid-template-columns: 1fr; gap: 1.75rem; }
+ .capabilities ul { margin-top: .625rem; }
+ .demo-controls { top: 0; gap: .5rem; padding: .75rem; }
+ .demo-controls p { flex-basis: 100%; }
+ .demo-days:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .75rem; }
+ .demo-days button { font: inherit; font-size: .8125rem; border: 1px solid var(--line); border-radius: .375rem; background: var(--surface); color: var(--ink); padding: .5rem .625rem; min-height: 2.75rem; cursor: pointer; }
+ .day-groups { display: flex; flex-wrap: wrap; gap: .375rem; }
+ .demo-days button[aria-pressed=true] { border-color: var(--accent); background: var(--selection); font-weight: 600; }
+ .compact-demo .app-preview { min-width: 0; }
+ .compact-demo .preview-sheet { padding: .75rem; }
+ .compact-demo .preview-sheet th:first-child { width: 5rem; }
+ .compact-demo .preview-sheet small { white-space: normal; overflow-wrap: anywhere; }
+ .compact-demo table [hidden] { display: none; }
+ .scroll-hint { display: none; }
+ .workflow h2 { margin: 0; }
+}

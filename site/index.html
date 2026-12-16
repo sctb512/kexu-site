@@ -29,10 +29,10 @@
       </div>
       <figure class="app-figure" id="schedule-demo">
         <div class="demo-intro"><h2>试试调换两节课</h2><p>点选两节课，预览后确认。此处为网页示例。</p></div>
+        <div class="demo-controls" hidden><p id="demo-status" role="status" aria-live="polite">选择一节课，再选择另一节课，预览调换。</p><div><button type="button" id="demo-confirm" disabled>确认调换</button><button type="button" id="demo-undo" disabled>撤销</button><button type="button" id="demo-reset">重置示例</button></div></div>
+        <div class="demo-days" hidden aria-label="选择演示星期"><div class="day-groups" role="group" aria-label="星期组合"><button type="button" data-days="0,1" aria-pressed="true">周一 / 周二</button><button type="button" data-days="2,3" aria-pressed="false">周三 / 周四</button><button type="button" data-days="4" aria-pressed="false">周五</button></div><button type="button" id="demo-full" aria-pressed="false">完整周课表</button></div>
         <div class="preview-scroll" role="region" tabindex="0" aria-label="调课演示，可横向滚动" aria-describedby="preview-caption"><div class="app-preview">
-          <div class="app-title"><span><img src="assets/icon.png" alt="" width="21" height="21">课序</span><span class="window-tools" aria-hidden="true">—　□　×</span></div>
-          <div class="app-toolbar"><span class="active-tab">课表</span><span>基础数据</span><span class="solve-label">▸ 自动排课</span></div>
-          <div class="app-main"><aside aria-label="示意班级"><strong>班级</strong><span class="selected">高一（1）班</span><span>高一（2）班</span><span>高一（3）班</span><span>高一（4）班</span><span>高一（5）班</span></aside>
+          <div class="app-main">
             <div class="preview-sheet"><h2>高一（1）班 课表</h2><table aria-label="示意周课表"><thead><tr><th scope="col">节次 / 时间</th><th scope="col">周一</th><th scope="col">周二</th><th scope="col">周三</th><th scope="col">周四</th><th scope="col">周五</th></tr></thead><tbody>
               <tr><th scope="row">第1节<small>08:10–08:50</small></th><td>语文<small>张老师</small></td><td>数学<small>李老师</small></td><td>英语<small>王老师</small></td><td>语文<small>张老师</small></td><td>数学<small>李老师</small></td></tr>
               <tr><th scope="row">第2节<small>09:05–09:45</small></th><td>数学<small>李老师</small></td><td>英语<small>王老师</small></td><td>语文<small>张老师</small></td><td>数学<small>李老师</small></td><td>英语<small>王老师</small></td></tr>
@@ -42,21 +42,16 @@
               <tr><th scope="row">第6节<small>14:30–15:10</small></th><td>生物<small>刘老师</small></td><td>体育<small>周老师</small></td><td>历史<small>赵老师</small></td><td>地理<small>吴老师</small></td><td>音乐<small>林老师</small></td></tr>
             </tbody></table></div>
           </div>
-        </div></div><div class="demo-controls" hidden><p id="demo-status" role="status" aria-live="polite">选择一节课，再选择另一节课，预览调换。</p><div><button type="button" id="demo-confirm" disabled>确认调换</button><button type="button" id="demo-undo" disabled>撤销</button><button type="button" id="demo-reset">重置示例</button></div></div><figcaption id="preview-caption">网页交互示例 · 仅演示同班课程调换，不执行排课与冲突校验<span class="scroll-hint">左右滑动，查看完整课表</span></figcaption>
+        </div></div><figcaption id="preview-caption">网页交互示例 · 仅演示同班课程调换，不执行排课与冲突校验<span class="scroll-hint">完整周课表可左右滑动查看</span></figcaption>
       </figure>
     </section>
-    <section class="principles" aria-label="产品特点">
-      <article><span class="small-label">本地运行</span><h2>学校数据，留在本机。</h2><p>无需登录，排课、调课与导出都在本机完成。</p></article>
-      <article><span class="small-label">按学校习惯</span><h2>课程与作息，由你决定。</h2><p>自定义科目，按年级设置课节、上课时间和课间活动。</p></article>
-      <article><span class="small-label">多种课表</span><h2>查看班级、教师与全校课表。</h2><p>按全校、班级、教师查看课表，需要时展示教室与场地。</p></article>
-    </section>
     <section class="features-section" id="features" aria-labelledby="features-title">
-      <div class="section-heading"><p class="eyebrow">排课与调课</p><h2 id="features-title">按规则排课，<br>按需要调整。</h2><p>提前设置排课要求，日常变动随时调整。</p></div>
-      <div class="feature-grid">
-        <article class="feature-card"><div class="rule-preview" aria-label="排课规则示意"><span class="small-label">排课偏好 · 示意</span><div><span>指定科目上午优先</span><span class="rule-state">已启用</span></div><div><span>教师每日课时上限</span><strong>3 节</strong></div><div><span>课时分布均衡</span><span class="rule-state">已启用</span></div><p>先满足无冲突等要求，再优化排课偏好。</p></div><h3>先设好排课要求。</h3><p>设置上午优先、连堂和教师课时均衡等偏好。无法排课时，查看原因并调整条件。</p></article>
-        <article class="feature-card"><div class="swap-preview" aria-label="联动调课示意"><span class="small-label">联动调整 · 示意</span><div class="swap-route"><div><small>周一 · 第 2 节</small><strong>数学</strong><span>高一（1）班</span></div><span aria-hidden="true">⇄</span><div><small>周三 · 第 3 节</small><strong>英语</strong><span>高一（1）班</span></div></div><p>预览影响 → 确认调整 → 同步课表</p></div><h3>调一节课，相关课表一起更新。</h3><p>选择课程和可调换的位置，预览影响后确认。相关班级、教师课表同步更新，可撤销、恢复。</p></article>
+      <div class="section-heading"><h2 id="features-title">排课、调课与 Excel，一起完成。</h2><p>本地运行，无需登录。科目、年级作息和课间活动按学校安排设置。</p></div>
+      <div class="capabilities">
+        <article><h3>按要求自动排课</h3><p>设置上午优先、连堂和教师课时均衡等偏好。无法排课时，查看原因并调整条件。</p><ul><li>先满足课时、禁排与无冲突要求</li><li>再优化课程分布和教师负荷</li></ul></article>
+        <article><h3>调整时同步相关课表</h3><p>预览影响后确认，班级、教师和相关资源课表一起更新。</p><ul><li>切换班级、教师或全校视角</li><li>支持撤销、恢复</li></ul></article>
+        <article><h3>持续更新同一份 Excel</h3><p>确认后导出并关联文件，后续调课更新该文件。</p><ul><li>全校、班级、教师课表放在同一工作簿</li><li>支持学校自己的 Excel 排版模板</li></ul></article>
       </div>
-      <div class="excel-story"><div><p class="eyebrow">Excel 同步</p><h3>调课后，更新同一份 Excel。</h3><p>确认课表后导出并关联 Excel，后续调课同步更新该文件。支持使用学校自己的 Excel 排版模板。</p></div><div class="workbook-preview" aria-label="导出工作簿示意"><span class="file-mark">XLSX</span><strong>学校课表.xlsx</strong><span>一个工作簿，多种课表</span><div class="sheet-tabs"><span>全校总课表</span><span>班级课表</span><span>教师课表</span></div></div></div>
     </section>
     <section class="workflow-section" id="workflow" aria-label="使用流程">
       <div class="section-heading"><p class="eyebrow">开始使用</p><h2>从导入到导出，分三步。</h2></div><div class="workflow">
@@ -64,6 +59,13 @@
         <article><span class="step">02</span><h2>排课与调整</h2><p>设置规则生成课表，再点击或拖动课程调整。</p></article>
         <article><span class="step">03</span><h2>同步 Excel</h2><p>确认后关联导出的文件，后续调课同步更新。</p></article>
       </div>
+    </section>
+    <section class="download-section" id="download-options" aria-labelledby="download-title">
+      <div class="section-heading"><p class="eyebrow">下载课序</p><h2 id="download-title">选择适合电脑的版本</h2><p>支持 macOS 与 Windows，安装后可离线使用。</p></div>
+      <div class="platform-options"><div class="platform-grid">__PLATFORM_OPTIONS__</div></div>
+      <p class="download-help">不确定 Mac 芯片？选择通用版。Windows 可在“设置 → 系统 → 关于”查看系统类型。</p>
+      <p class="signing-note">签名状态：Mac 未公证，Windows 未发行签名。</p>
+      <details class="install-notes" id="installation"><summary>查看安装说明与系统要求</summary><p>Mac：打开 .dmg，将“课序”拖入“应用程序”后启动。Windows：打开 .exe，按安装向导完成安装。</p><p>Mac 版需 <span id="mac-minimum">__MAC_MINIMUM__</span> 及以上，请按当前可用安装包选择芯片类型。Windows x64 版支持 Windows 10 及以上；ARM64 版需要 Windows 11 ARM，并使用随包的 x64 排课引擎。首次启动不附带学校数据。</p><p>macOS 使用临时签名、未公证；Windows 未发行签名。</p></details>
     </section>
     <section class="questions" aria-labelledby="questions-title">
       <div class="section-heading"><h2 id="questions-title">常见问题</h2></div>
@@ -73,15 +75,10 @@
         <article><h3>调课后，Excel 怎样更新？</h3><p>先导出并关联文件，之后在软件内调课会更新该文件。文件被占用或移动时，按提示重试或重新选择位置。</p></article>
       </div>
     </section>
-    <section class="download-section" id="download-options" aria-labelledby="download-title">
-      <div class="section-heading"><p class="eyebrow">下载课序</p><h2 id="download-title">选择适合电脑的版本</h2><p>支持 macOS 与 Windows，安装后可离线使用。</p></div>
-      <div class="platform-options"><div class="platform-grid">__PLATFORM_OPTIONS__</div></div>
-      <p class="download-help">不确定 Mac 芯片？选择通用版。Windows 可在“设置 → 系统 → 关于”查看系统类型。</p>
-    </section>
   </main>
   <footer class="wrap footer">
     <div><a id="release-link" href="__RELEASE_URL__">版本说明</a><a id="checksum-link" href="__CHECKSUM_URL__">文件校验</a></div>
-    <details class="install-notes"><summary>安装说明</summary><p>Mac 版需 <span id="mac-minimum">__MAC_MINIMUM__</span> 及以上，请按当前可用安装包选择芯片类型。Windows x64 版支持 Windows 10 及以上；ARM64 版需要 Windows 11 ARM，并使用随包的 x64 排课引擎。首次启动不附带学校数据。</p><p>macOS 使用临时签名、未公证；Windows 未发行签名。</p></details>
+
   </footer>
 </body>
 </html>
