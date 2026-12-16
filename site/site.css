@@ -226,11 +226,16 @@ a, [tabindex] { -webkit-tap-highlight-color: transparent; }
 .preview-sheet td button:hover { background: var(--selection); }
 .preview-sheet td button[aria-pressed=true] { border-color: var(--accent); background: var(--selection); }
 button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.questions { padding-block: 4rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1.3fr; gap: 3rem; }
-.question-list details { border-top: 1px solid var(--line); }
-.question-list details:last-child { border-bottom: 1px solid var(--line); }
-.question-list summary { cursor: pointer; padding-block: 1.25rem; font-weight: 550; }
-.question-list p { color: var(--muted); font-size: .9375rem; margin: 0 0 1.25rem; }
-@media (max-width:40rem) { .feature-grid { gap: 2.5rem; } .questions { grid-template-columns: 1fr; gap: 0; padding-block: 3rem; } .rule-preview,.swap-preview { padding: 1.25rem; } .hero { padding-top: 2.75rem; } }
+.demo-intro { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1.5rem; margin-bottom: 1rem; }
+.demo-intro h2 { margin: 0; font-size: 1.125rem; font-weight: 600; }
+.demo-intro p { margin: 0; color: var(--muted); font-size: .875rem; }
+.questions { padding-block: 4rem; border-top: 1px solid var(--line); }
+.questions .section-heading { margin-bottom: 2rem; }
+.questions .section-heading h2 { font-size: clamp(1.75rem,3vw,2.25rem); }
+.question-list { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2rem; }
+.question-list article { min-width: 0; }
+.question-list h3 { font-size: 1.0625rem; font-weight: 600; line-height: 1.6; margin: 0 0 .75rem; }
+.question-list p { color: var(--muted); font-size: .9375rem; margin: 0; }
+@media (max-width:40rem) { .feature-grid { gap: 2.5rem; } .questions { padding-block: 3rem; } .question-list { grid-template-columns: 1fr; gap: 1.75rem; } .rule-preview,.swap-preview { padding: 1.25rem; } .hero { padding-top: 2.75rem; } }
 @media (prefers-color-scheme:dark) { :root { --page: #19282e; --surface: #203239; --ink: #f1f3ea; --muted: #bbc5bc; --accent: #c3d9c8; --on-accent: #19282e; --line: #4c605f; --course: #263d40; --selection: #3b5551; } }
 @media (prefers-contrast:more) { :root { --muted: var(--ink); --line: var(--ink); } }
